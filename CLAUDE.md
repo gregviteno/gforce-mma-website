@@ -37,6 +37,7 @@ Dawn sent four things by text (via Greg): the schedule board (`IMG_4375.jpeg` in
 
 - `zen-3.0/schedule-data.js`: `GF_SCHEDULE` (one line per class, `cls` id) and `GF_CLASSES` (name, sub-line, board colour, group, link, which program pages list it, `book:false` for classes a new student can't book: advanced youth, sparring, private lessons, parties). Class names are the board's (KickFit, Youth MMA, CRASH Girls Wrestling, No-Gi BJJ...).
 - Schedule page: 7 day columns at 1180px and up; below that, day tabs (opens on today) and one day at a time. Cards are filled with the board's colours (`.c-<color>` / `--cc` at the end of `site.css`); the yellow kids' cards keep the board's red, blue and green text. The board's footnote is under the grid.
+- Every class card links to `contact.html#book` for now (Greg, 2026-12-03: "keep everything to the contact page for now"), so no class is tied to a program page by guesswork.
 - Program pages list their classes by day; the booking form offers only bookable classes and names the class under each time.
 - The live build no longer hides anything schedule-related; `schedule.html` is indexed and in the sitemap.
 - Little Ninjas photo: re-exported at 1400w from `Photos – Classes/Little Warriors BJJ- Ryan.png`, `object-position:0% 50%` everywhere it appears.

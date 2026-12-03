@@ -13,7 +13,7 @@
 - [ ] Texting: will they text people back, and from which number?
 - [ ] Which instructors teach each class.
 - [x] Dawn's headshot: sent 2026-12-03, on all 17 spots (background cut to black locally to match Neil and Haley).
-- [ ] Schedule questions (2026-12-03): Sunday No-Gi BJJ runs 11:30 AM–12:30 PM but the posted hours say Sat–Sun 7:00 AM–12:00 PM; is KickFit their adult Kickboxing class (it links to `kickboxing.html`); should Youth MMA link to Kids Kickboxing (it does now) or somewhere else; how to book Birthday Parties and Private Lessons.
+- [ ] Schedule questions (2026-12-03): Sunday No-Gi BJJ runs 11:30 AM–12:30 PM but the posted hours say Sat–Sun 7:00 AM–12:00 PM; is KickFit their adult Kickboxing class; which program pages Youth MMA belongs on. For now every class on the schedule links to the contact page's booking form (Greg, 2026-12-03).
 - [ ] Instagram and Facebook links.
 - [ ] Real Google reviews (start asking families now).
 - [ ] What to wear to the first class, and are there loaners?

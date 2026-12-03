@@ -71,22 +71,22 @@ window.GF_SCHEDULE = [
    color     the colour of that class on G-Force's board (styles: .c-<color> in site.css)
    ink       text colour on the yellow kids' cards, as on the board
    group     kids | adults | all (all = shown under every filter)
-   page      where the class links to
+   page      where the class links to (Greg, 2026-12-03: every class goes to the contact page for now)
    programs  which program pages (ids in GF_PROGRAMS) list this class under "Class times"
    book      false = not offered as a free-class time in the booking form */
 window.GF_CLASSES = {
-  kickfit:  { name: "KickFit",                   sub: "",                    color: "red",    group: "adults", page: "kickboxing.html",      programs: ["kickboxing"] },
-  gfit:     { name: "G-Fit 360",                 sub: "45 mins",             color: "orange", group: "adults", page: "g-fit-360.html",       programs: ["g-fit-360"] },
-  bjj:      { name: "BJJ",                       sub: "",                    color: "green",  group: "adults", page: "jiu-jitsu.html",       programs: ["jiu-jitsu"] },
-  nogi:     { name: "No-Gi BJJ",                 sub: "",                    color: "green",  group: "adults", page: "jiu-jitsu.html",       programs: ["jiu-jitsu"] },
-  sparring: { name: "Sparring",                  sub: "Invite only",         color: "pink",   group: "adults", page: "kickboxing.html",      programs: ["kickboxing"], book: false },
+  kickfit:  { name: "KickFit",                   sub: "",                    color: "red",    group: "adults", page: "contact.html#book",      programs: ["kickboxing"] },
+  gfit:     { name: "G-Fit 360",                 sub: "45 mins",             color: "orange", group: "adults", page: "contact.html#book",       programs: ["g-fit-360"] },
+  bjj:      { name: "BJJ",                       sub: "",                    color: "green",  group: "adults", page: "contact.html#book",       programs: ["jiu-jitsu"] },
+  nogi:     { name: "No-Gi BJJ",                 sub: "",                    color: "green",  group: "adults", page: "contact.html#book",       programs: ["jiu-jitsu"] },
+  sparring: { name: "Sparring",                  sub: "Invite only",         color: "pink",   group: "adults", page: "contact.html#book",      programs: ["kickboxing"], book: false },
   private:  { name: "Private Lessons & Small Group Training", sub: "",       color: "teal",   group: "all",    page: "contact.html#book",    programs: [], book: false },
-  ninjas:   { name: "Little Ninjas",             sub: "Ages 3–5",            color: "yellow", ink: "red",   group: "kids", page: "little-ninjas.html",   programs: ["little-ninjas"] },
-  ymma:     { name: "Youth MMA",                 sub: "Kickboxing & BJJ",    color: "yellow", ink: "blue",  group: "kids", page: "kids-kickboxing.html", programs: ["kids-kickboxing", "kids-jiu-jitsu"] },
-  yakb:     { name: "Youth Advanced Kickboxing", sub: "Instructor approval", color: "yellow", ink: "green", group: "kids", page: "kids-kickboxing.html", programs: ["kids-kickboxing"], book: false },
-  yabjj:    { name: "Youth Advanced BJJ",        sub: "Instructor approval", color: "yellow", ink: "green", group: "kids", page: "kids-jiu-jitsu.html",  programs: ["kids-jiu-jitsu"], book: false },
-  crash:    { name: "CRASH Girls Wrestling",     sub: "March to November",   color: "purple", group: "kids",   page: "girls-wrestling.html", programs: ["girls-wrestling"] },
-  parties:  { name: "Birthday Parties",          sub: "",                    color: "white",  ink: "sky",   group: "kids", page: "contact.html",         programs: [], book: false }
+  ninjas:   { name: "Little Ninjas",             sub: "Ages 3–5",            color: "yellow", ink: "red",   group: "kids", page: "contact.html#book",   programs: ["little-ninjas"] },
+  ymma:     { name: "Youth MMA",                 sub: "Kickboxing & BJJ",    color: "yellow", ink: "blue",  group: "kids", page: "contact.html#book", programs: ["kids-kickboxing", "kids-jiu-jitsu"] },
+  yakb:     { name: "Youth Advanced Kickboxing", sub: "Instructor approval", color: "yellow", ink: "green", group: "kids", page: "contact.html#book", programs: ["kids-kickboxing"], book: false },
+  yabjj:    { name: "Youth Advanced BJJ",        sub: "Instructor approval", color: "yellow", ink: "green", group: "kids", page: "contact.html#book",  programs: ["kids-jiu-jitsu"], book: false },
+  crash:    { name: "CRASH Girls Wrestling",     sub: "March to November",   color: "purple", group: "kids",   page: "contact.html#book", programs: ["girls-wrestling"] },
+  parties:  { name: "Birthday Parties",          sub: "",                    color: "white",  ink: "sky",   group: "kids", page: "contact.html#book",         programs: [], book: false }
 };
 
 /* Program list: names, ages and pages (menu order). Used by the booking form. */
