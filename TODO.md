@@ -1,6 +1,6 @@
 # G-Force website: open items
 
-## Resume here (updated 2026-11-09)
+## Resume here (updated 2026-12-03)
 
 **Where things stand**
 - **Live:** https://g-forcemma.com is built from `zen-3.0/` (Fenriz-style light layout with micro-animations). Pages are open to Google; images are blocked from image search until the kids' photo releases are signed.
@@ -9,10 +9,11 @@
 
 **1. Waiting on G-Force (Neil / Dawn).** Each item is hidden on the live site until it arrives.
 - [ ] Phone number.
-- [ ] Class schedule (a photo of the board works).
+- [x] Class schedule: Dawn sent the board 2026-12-03. Live on the schedule page, program pages and booking form.
 - [ ] Texting: will they text people back, and from which number?
 - [ ] Which instructors teach each class.
-- [ ] Dawn's headshot (her card shows a "DR" tile).
+- [x] Dawn's headshot: sent 2026-12-03, on all 17 spots (background cut to black locally to match Neil and Haley).
+- [ ] Schedule questions (2026-12-03): Sunday No-Gi BJJ runs 11:30 AM–12:30 PM but the posted hours say Sat–Sun 7:00 AM–12:00 PM; is KickFit their adult Kickboxing class (it links to `kickboxing.html`); should Youth MMA link to Kids Kickboxing (it does now) or somewhere else; how to book Birthday Parties and Private Lessons.
 - [ ] Instagram and Facebook links.
 - [ ] Real Google reviews (start asking families now).
 - [ ] What to wear to the first class, and are there loaners?
@@ -38,7 +39,7 @@
 - For any item in section 1: add it to `zen-3.0/`, delete its hiding rule in `tools/build-live.py`, rebuild and push. The full list of hidden spots is in the next section.
 - Photo releases signed: remove `noimageindex,max-image-preview:none` and the two image-crawler blocks in `tools/build-live.py`, rebuild.
 - A coach bio changes: update `about.html` and re-copy it into the coach pop-ups on the homepage and the 7 program pages.
-- Class schedule: replace the sample data in `zen-3.0/schedule-data.js` (one line per class), then remove the schedule rules from `build-live.py`.
+- Class schedule changes: edit `zen-3.0/schedule-data.js` (one line per class; class types and board colours in `GF_CLASSES`).
 
 Find any yellow note in the preview with: `grep -rn 'class="todo' zen-3.0`
 
@@ -47,11 +48,11 @@ Find any yellow note in the preview with: `grep -rn 'class="todo' zen-3.0`
 g-forcemma.com shows only what we have real info for. These are removed by `tools/build-live.py` at build time; `zen-3.0/` (the preview) still has them, with yellow notes, so they come back as soon as the info is in. When an item arrives: add it to `zen-3.0/`, delete its rule from `build-live.py`, rebuild and push.
 
 - [ ] **Phone number.** Hidden: call buttons, "Call or text" contact card, phone line in the footer and booking section. The phone icon in the mobile bottom bar opens email instead.
-- [ ] **Class schedule** (a photo of the board works). Hidden: Schedule in the menu and footer, the "Class times" section and "Class Times" button on all 7 program pages, "See the Schedule" buttons, the "Class schedule" row in the hours table, and the class-time picker in the booking form. `schedule.html` redirects to the contact page.
+- [x] **Class schedule** (shown since 2026-12-03, from G-Force's board). Was hidden: Schedule in the menu and footer, the "Class times" section and "Class Times" button on all 7 program pages, "See the Schedule" buttons, the "Class schedule" row in the hours table, and the class-time picker in the booking form. `schedule.html` redirects to the contact page.
 - [ ] **Texting.** Will G-Force text people back, and from which number? Hidden: "We text you to confirm" (now "We confirm your class"), "We'll text you" lines (now "We'll get back to you"), and the text-message consent checkbox. The consent box also needs Privacy and Terms pages before it can return.
 - [ ] **Privacy and Terms pages.** Needed for the text-message consent line.
 - [ ] **Which instructors teach each class.** Hidden: the Instructors section on the 7 program pages. The homepage and About page still show all three coaches.
-- [ ] **Dawn's headshot.** Her card and pop-up show a green "DR" tile instead of a photo.
+- [x] **Dawn's headshot** (in since 2026-12-03).
 - [ ] **Instagram and Facebook links.** Hidden: the "Follow Us" footer column.
 - [ ] **Real Google reviews.** Hidden: the "What families say" section.
 - [ ] **What to wear to the first class, and loaners?** Hidden: that FAQ question and the note on homepage step 3.
@@ -62,13 +63,13 @@ g-forcemma.com shows only what we have real info for. These are removed by `tool
 
 - [x] **Homepage hero photos.** The Pexels stand-ins were replaced on 2026-11-09 with G-Force's adult kickboxing group and adult BJJ photos. If Neil wants a real photo of him and Dawn doing BJJ there, swap `img/hero-bjj*`.
 - [ ] **Phone number.** Header, footer, contact page, booking section and "Call" buttons on 11 pages (notes: `Phone`, `Phone # needed`, `Call: phone # needed`). The mobile bottom-bar phone button currently links to `contact.html`; point it at `tel:` once the number exists.
-- [ ] **Real class schedule** (a photo of the board works). Replace the sample data in each version's `schedule-data.js` (one line per class). The schedule page and the booking form's class times say "Sample times" until then.
+- [x] **Real class schedule** (2026-12-03, from the board photo `IMG_4375.jpeg`). Replace the sample data in each version's `schedule-data.js` (one line per class). The schedule page and the booking form's class times say "Sample times" until then.
 - [x] **Ages for Kids Jiu-Jitsu and Kids Kickboxing:** 6+ for both (Greg, 2026-11-09). Updated on the cards, program pages, FAQ, booking form and schedule in zen-v2, Zen 2.0 and Zen 3.0.
 - [ ] **What to wear to the first class, and loaners?** Homepage step 3 (`What to wear?`) and the FAQ answer (`Need from Neil: gi, rash guard, gloves? Loaners for class one?`).
 - [ ] **How fast they reply to a booking by text.** `Confirm response time` on the homepage step 2 and the booking section (index + contact).
 - [ ] **Which instructors teach each class.** `Confirm which instructors teach this class` on all 7 program pages.
 - [ ] **Program FAQs** (how often to come, belts/levels, gear). Placeholder `Starter page … Needs info` on all 7 program pages.
-- [ ] **Photos:** Dawn's headshot (8 pages, `Photo needed`). Add it with 480w and full-size WebP plus a JPG fallback, like the existing ones in `img/`.
+- [x] **Photos:** Dawn's headshot (2026-12-03, `img/dawn-rizzi*`). Add it with 480w and full-size WebP plus a JPG fallback, like the existing ones in `img/`.
 - [ ] **"Extra photo" from Neil (2026-11-09 text):** Neil and two others with a championship belt. It was in the text thread but not in `NEW MEDIA UPDATES 11:9`, and no spot was named for it. Ask where it goes.
 - [ ] **Higher-quality originals** of the 2026-11-09 photos (Dawn offered to resend them another way). Current files came by text.
 - [ ] **Logo file** (PNG with transparent background or SVG). Header and footer use a stand-in "G FORCE" wordmark. Also make it the favicon.

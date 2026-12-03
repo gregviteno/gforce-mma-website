@@ -82,7 +82,6 @@ window.dataLayer = window.dataLayer || [];
   
   <h1 id="sh1">Class schedule</h1>
   <p class="lede">Find a class that fits your week. Tap any class to try it free.</p>
-  <div class="sample-note" id="sampleNote" hidden><b>Sample times.</b> G-Force's real schedule goes here. <span class="only-note">Update it in one file: <code>schedule-data.js</code>, one line per class.</span></div>
 </div></section>
 <section aria-label="Weekly class schedule" style="padding-top:0"><div class="wrap">
   <div class="filters" role="group" aria-label="Filter classes">
@@ -90,7 +89,9 @@ window.dataLayer = window.dataLayer || [];
     <button type="button" class="fchip" data-f="kids" aria-pressed="false">Kids &amp; Teens</button>
     <button type="button" class="fchip" data-f="adults" aria-pressed="false">Adults</button>
   </div>
+  <div class="dtabs" id="dayTabs" role="tablist" aria-label="Day of the week"></div>
   <div id="schedule" class="week"></div>
+  <p class="sched-foot">All Youth MMA classes include Kickboxing and Brazilian Jiu-Jitsu. Advanced youth classes require instructor approval.</p>
 </div></section>
 <section class="mist" aria-labelledby="hrs-h"><div class="wrap">
   <div class="sec-head"><h2 id="hrs-h">Hours</h2></div>

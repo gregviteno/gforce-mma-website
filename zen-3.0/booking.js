@@ -54,16 +54,17 @@
   function renderSlots() {
     var id = sel.value; slots.innerHTML = '';
     if (!id) { slotWrap.hidden = true; return; }
-    var list = S.filter(function (c) { return c.program === id; })
+    var CL = window.GF_CLASSES || {};
+    var list = S.filter(function (c) { var k = CL[c.cls]; return k && k.book !== false && k.programs.indexOf(id) > -1; })
       .sort(function (a, b) { return ORDER.indexOf(a.day) - ORDER.indexOf(b.day) || mins(a.start) - mins(b.start); });
     if (!list.length) { slotWrap.hidden = true; return; }
     var html = list.map(function (c, i) {
-      var v = DAYS[c.day] + ' ' + c.start + (c.note ? ' (' + c.note + ')' : '');
-      return '<label class="slot"><input type="radio" name="slot" value="' + v + '"' + '><span><b>' + DAYS[c.day] + '</b>' + c.start + (c.end ? ' – ' + c.end : '') + (c.note ? ' · ' + c.note : '') + '</span></label>';
+      var k = CL[c.cls], v = DAYS[c.day] + ' ' + c.start + ' (' + k.name + ')';
+      return '<label class="slot"><input type="radio" name="slot" value="' + v + '"' + '><span><b>' + DAYS[c.day] + '</b>' + c.start + (c.end ? ' – ' + c.end : '') + '<em>' + k.name + (k.sub && k.sub !== 'Ages 3–5' ? ' · ' + k.sub : '') + '</em></span></label>';
     }).join('');
-    html += '<label class="slot other"><input type="radio" name="slot" value="Text me other times"><span><b>None of these work</b>Text me other times</span></label>';
+    html += '<label class="slot other"><input type="radio" name="slot" value="Contact me about other times"><span><b>None of these work</b>Contact me about other times</span></label>';
     slots.innerHTML = html;
-    note.hidden = !window.GF_SCHEDULE_IS_SAMPLE;
+    note.hidden = true;
     slotWrap.hidden = false;
   }
   function setProgram(id) { if (window.GF_PROGRAMS && GF_PROGRAMS[id]) { sel.value = id; renderSlots(); } }
@@ -88,7 +89,7 @@
     function done() {
       track('generate_lead', { program: data.program || 'not_sure', who: data.who || '' });
       msg.textContent = CFG.formEndpoint
-        ? "You're booked in. We'll text you shortly to confirm" + (data.slot && data.slot !== 'Text me other times' ? ' ' + data.slot + '.' : ' a class time.')
+        ? "You're booked in. We'll text you shortly to confirm" + (data.slot && data.slot !== 'Contact me about other times' ? ' ' + data.slot + '.' : ' a class time.')
         : 'Draft only: on the live site this books your free class' + (data.slot ? ' (' + data.slot + ')' : '') + ' and sends you a text.';
       if (CFG.formEndpoint) f.reset();
     }

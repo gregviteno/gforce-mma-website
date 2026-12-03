@@ -31,6 +31,17 @@ Coach cards (Zen 2.0 and 3.0, 2026-11-09, Greg: "mainly a picture, hoverable or 
 
 Zen 2.0 in light mode, at Greg's request. Same markup as Zen 2.0 (copied after the clean program cards); `zen-3.0/site.css` is Zen 2.0's stylesheet plus a "Zen 3.0 light mode" block at the end that overrides the dark sections. Edits to Zen 2.0 or Zen 3.0 don't reach each other automatically.
 
+## Real schedule and Dawn's requests (2026-12-03)
+
+Dawn sent four things by text (via Greg): the schedule board (`IMG_4375.jpeg` in the local project folder), her headshot (`Dawn- profile pic.png`), a capital K for "Kickboxing" in the homepage Programs lede, and the Little Ninjas photo reframed so the girl raising her hand is fully in (she doesn't mind the girl on the right being cut). Greg asked for the schedule to keep the board's colours and match the site.
+
+- `zen-3.0/schedule-data.js`: `GF_SCHEDULE` (one line per class, `cls` id) and `GF_CLASSES` (name, sub-line, board colour, group, link, which program pages list it, `book:false` for classes a new student can't book: advanced youth, sparring, private lessons, parties). Class names are the board's (KickFit, Youth MMA, CRASH Girls Wrestling, No-Gi BJJ...).
+- Schedule page: 7 day columns at 1180px and up; below that, day tabs (opens on today) and one day at a time. Cards are filled with the board's colours (`.c-<color>` / `--cc` at the end of `site.css`); the yellow kids' cards keep the board's red, blue and green text. The board's footnote is under the grid.
+- Program pages list their classes by day; the booking form offers only bookable classes and names the class under each time.
+- The live build no longer hides anything schedule-related; `schedule.html` is indexed and in the sitemap.
+- Little Ninjas photo: re-exported at 1400w from `Photos – Classes/Little Warriors BJJ- Ryan.png`, `object-position:0% 50%` everywhere it appears.
+- Dawn's photo: background replaced with near-black using macOS Vision on this machine (nothing uploaded), mask shrunk 2.5px to remove a white fringe.
+
 ## Text checks
 
 `tools/wordcheck.mjs` flags any word the browser splits mid-word (like "gforcemmafitness@gmail.co / m") and clipped text. Run it on every page at 360-1920px before pushing: `node tools/wordcheck.mjs 360,390,430,768,1024,1280,1440,1920 <urls>`. Don't use `overflow-wrap:anywhere`; it lets grid and flex columns shrink below a word's width.

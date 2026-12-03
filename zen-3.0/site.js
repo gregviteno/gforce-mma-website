@@ -47,36 +47,57 @@
     if(q&&window.GF_PROGRAMS&&GF_PROGRAMS[q]){var sel=document.getElementById('f-prog');[].forEach.call(sel.options,function(o){if(o.text.indexOf(GF_PROGRAMS[q].name)===0)sel.value=o.value||o.text;});}
   }
 
-  /* Schedule, rendered from schedule-data.js */
-  var S=window.GF_SCHEDULE||[], PR=window.GF_PROGRAMS||{};
+  /* Schedule, rendered from schedule-data.js (colours follow G-Force's own board) */
+  var S=window.GF_SCHEDULE||[], CL=window.GF_CLASSES||{};
   var DAYS=[['Mon','Monday'],['Tue','Tuesday'],['Wed','Wednesday'],['Thu','Thursday'],['Fri','Friday'],['Sat','Saturday'],['Sun','Sunday']];
-  function mins(t){var m=/(\d+):(\d+)\s*(AM|PM)/i.exec(t||'');if(!m)return 0;var h=+m[1]%12;if(/pm/i.test(m[3]))h+=12;return h*60+(+m[2]);}
+  function mins(t){var m=/(\d+):(\d+)\s*(AM|PM)/i.exec(t||'');if(!m)return 9999;var h=+m[1]%12;if(/pm/i.test(m[3]))h+=12;return h*60+(+m[2]);}
   function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
-  function item(c){
-    var p=PR[c.program]||{name:c.program,ages:'',page:'#',group:''};
-    return '<a class="cls '+p.group+'" href="'+p.page+'"><span class="cls-t">'+esc(c.start)+(c.end?' – '+esc(c.end):'')+'</span><b>'+esc(p.name)+'</b><span class="cls-a">'+esc(p.ages)+(c.note?' · '+esc(c.note):'')+'</span></a>';
+  function span(c){ /* "8:00 – 9:00 AM", or "11:30 AM – 12:30 PM" when the half of the day changes */
+    if(!c.start)return '';
+    var a=/^(.*)\s(AM|PM)$/i.exec(c.start), b=/^(.*)\s(AM|PM)$/i.exec(c.end||'');
+    if(!b)return esc(c.start);
+    return a&&a[2]===b[2]?esc(a[1])+' – '+esc(c.end):esc(c.start)+' – '+esc(c.end);
   }
-  var note=document.getElementById('sampleNote'); if(note&&window.GF_SCHEDULE_IS_SAMPLE)note.hidden=false;
-  var wk=document.getElementById('schedule');
-  function renderWeek(filter){
+  function byTime(a,b){return mins(a.start)-mins(b.start);}
+  function item(c){
+    var k=CL[c.cls]||{name:c.cls,color:'white',page:'#'};
+    var t=span(c);
+    return '<a class="cls c-'+k.color+(k.ink?' i-'+k.ink:'')+'" href="'+k.page+'">'+(t?'<span class="cls-t">'+t+'</span>':'')+'<b>'+esc(k.name)+'</b>'+(k.sub?'<span class="cls-a">'+esc(k.sub)+'</span>':'')+'</a>';
+  }
+  var wk=document.getElementById('schedule'), tabs=document.getElementById('dayTabs');
+  var today=(new Date().getDay()+6)%7, shown=today, filter='all';
+  function renderWeek(){
     if(!wk)return;
-    wk.innerHTML=DAYS.map(function(d){
-      var list=S.filter(function(c){return c.day===d[0]&&(filter==='all'||(PR[c.program]||{}).group===filter);}).sort(function(a,b){return mins(a.start)-mins(b.start);});
-      return '<div class="day"><h3>'+d[1]+'</h3>'+(list.length?list.map(item).join(''):'<p class="none">No classes</p>')+'</div>';
+    wk.innerHTML=DAYS.map(function(d,i){
+      var list=S.filter(function(c){var g=(CL[c.cls]||{}).group;return c.day===d[0]&&(filter==='all'||g==='all'||g===filter);}).sort(byTime);
+      return '<div class="day'+(i===shown?' on':'')+(i===today?' today':'')+'" id="day-'+d[0]+'" role="tabpanel" aria-labelledby="tab-'+d[0]+'"><h3>'+d[1]+(i===today?' <span class="today-tag">Today</span>':'')+'</h3>'+(list.length?list.map(item).join(''):'<p class="none">No classes</p>')+'</div>';
     }).join('');
   }
-  renderWeek('all');
+  if(tabs){
+    tabs.innerHTML=DAYS.map(function(d,i){return '<button type="button" role="tab" id="tab-'+d[0]+'" aria-controls="day-'+d[0]+'" aria-selected="'+(i===shown)+'"'+(i===today?' class="today"':'')+'>'+d[0]+'</button>';}).join('');
+    tabs.addEventListener('click',function(e){
+      var b=e.target.closest('button');if(!b)return;
+      shown=[].indexOf.call(tabs.children,b);
+      [].forEach.call(tabs.children,function(x,i){x.setAttribute('aria-selected',String(i===shown));});
+      renderWeek();
+    });
+  }
+  renderWeek();
   document.querySelectorAll('.fchip').forEach(function(b){
     b.addEventListener('click',function(){
       document.querySelectorAll('.fchip').forEach(function(x){x.setAttribute('aria-pressed','false');});
-      b.setAttribute('aria-pressed','true');renderWeek(b.getAttribute('data-f'));
+      b.setAttribute('aria-pressed','true');filter=b.getAttribute('data-f');renderWeek();
     });
   });
+  /* "Class times" on a program page: that program's classes, grouped by day */
   document.querySelectorAll('.sched-mini').forEach(function(el){
     var id=el.getAttribute('data-program');
-    var list=S.filter(function(c){return c.program===id;}).sort(function(a,b){return DAYS.findIndex(function(d){return d[0]===a.day;})-DAYS.findIndex(function(d){return d[0]===b.day;})||mins(a.start)-mins(b.start);});
-    el.innerHTML=(window.GF_SCHEDULE_IS_SAMPLE?'<p class="sample-note"><b>Sample times.</b> Real schedule coming from G-Force.</p>':'')+
-      (list.length?'<ul class="mini">'+list.map(function(c){var dn=DAYS.filter(function(d){return d[0]===c.day;})[0];return '<li><b>'+(dn?dn[1]:c.day)+'</b><span>'+esc(c.start)+' – '+esc(c.end)+(c.note?' · '+esc(c.note):'')+'</span></li>';}).join('')+'</ul>':'<p>Class times coming soon.</p>');
+    var rows=DAYS.map(function(d){
+      var list=S.filter(function(c){var k=CL[c.cls];return c.day===d[0]&&k&&k.programs.indexOf(id)>-1;}).sort(byTime);
+      if(!list.length)return '';
+      return '<li><b>'+d[1]+'</b>'+list.map(function(c){var k=CL[c.cls];return '<span class="mini-c c-'+k.color+'"><span class="mini-t">'+span(c)+'</span> '+esc(k.name)+(k.sub&&k.sub!=='45 mins'&&k.sub!=='Ages 3–5'?' <i>('+esc(k.sub)+')</i>':'')+'</span>';}).join('')+'</li>';
+    }).join('');
+    el.innerHTML=rows?'<ul class="mini">'+rows+'</ul>':'<p>Class times coming soon.</p>';
   });
 })();
 
